@@ -22,8 +22,9 @@ interface SavedProject {
 // -- Constants ----------------------------------------------------------------
 
 const DB_NAME = "ttml-composer";
-const DB_VERSION = 1;
+const DB_VERSION = 2;
 const STORE_NAME = "projects";
+const STEM_STORE_NAME = "separated-stems";
 const CURRENT_PROJECT_KEY = "current";
 const AUDIO_FILE_KEY = "current-audio";
 const LOG_PREFIX = "[Persistence]";
@@ -41,6 +42,9 @@ function openDB(): Promise<IDBDatabase> {
       const db = (event.target as IDBOpenDBRequest).result;
       if (!db.objectStoreNames.contains(STORE_NAME)) {
         db.createObjectStore(STORE_NAME);
+      }
+      if (!db.objectStoreNames.contains(STEM_STORE_NAME)) {
+        db.createObjectStore(STEM_STORE_NAME);
       }
     };
   });
@@ -279,5 +283,7 @@ export {
   saveAudioFile,
   loadAudioFile,
   clearAudioFile,
+  openDB,
+  STEM_STORE_NAME,
 };
 export type { SavedAudioSource };

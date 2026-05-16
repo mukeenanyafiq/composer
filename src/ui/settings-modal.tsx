@@ -1,15 +1,15 @@
 import { useAudioStore } from "@/stores/audio";
 import { useConfirm } from "@/stores/confirm-store";
-import { BUILTIN_COBALT_INSTANCE, DEFAULT_COBALT_INSTANCE_ID, DEFAULTS, useSettingsStore } from "@/stores/settings";
-import { useTimelineStore } from "@/views/timeline/timeline-store";
+import { BUILTIN_COBALT_INSTANCE, DEFAULTS, DEFAULT_COBALT_INSTANCE_ID, useSettingsStore } from "@/stores/settings";
 import type { CobaltInstanceStatus, SettingsState } from "@/stores/settings";
 import { Button } from "@/ui/button";
-import { Modal } from "@/ui/modal";
-import { cn } from "@/utils/cn";
 import { ConfirmationsSettingsSection } from "@/ui/confirmations-settings-section";
+import { Modal } from "@/ui/modal";
 import { Scroll } from "@/ui/scroll";
-import { displayHostFromUrl, ensureHttpScheme, isValidHttpUrl } from "@/utils/url";
 import { ShortcutsSettingsSection } from "@/ui/shortcuts-settings-section";
+import { cn } from "@/utils/cn";
+import { displayHostFromUrl, ensureHttpScheme, isValidHttpUrl } from "@/utils/url";
+import { useTimelineStore } from "@/views/timeline/timeline-store";
 import {
   IconAlertTriangle,
   IconClock,
@@ -357,7 +357,38 @@ const PlaybackSection: React.FC = () => {
         description="Keep your volume level between sessions."
         settingKey="rememberVolume"
       />
+      <VocalSeparationSettings />
     </div>
+  );
+};
+
+const VocalSeparationSettings: React.FC = () => {
+  const variant = useSettingsStore((s) => s.vocalModelVariant);
+  const set = useSettingsStore((s) => s.set);
+  return (
+    <>
+      <ToggleSetting
+        label="Auto-separate vocals on import"
+        description="Run the vocal-separation model automatically each time a new audio file is loaded."
+        settingKey="autoSeparateOnImport"
+      />
+      <div className="flex items-center justify-between py-3">
+        <div className="flex flex-col gap-0.5">
+          <span className="text-sm font-medium text-composer-text">Vocal model precision</span>
+          <span className="text-xs text-composer-text-muted">
+            fp32 is the stable default. fp16 is smaller but may produce invalid output in some browsers.
+          </span>
+        </div>
+        <select
+          value={variant}
+          onChange={(e) => set("vocalModelVariant", e.target.value as "fp16" | "fp32")}
+          className="h-7 px-2 text-sm rounded-lg bg-composer-input text-composer-text border border-composer-border focus:outline-none focus:border-composer-accent cursor-pointer"
+        >
+          <option value="fp32">fp32 (~171 MB, recommended)</option>
+          <option value="fp16">fp16 (~85 MB, experimental)</option>
+        </select>
+      </div>
+    </>
   );
 };
 
