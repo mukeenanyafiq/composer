@@ -32,6 +32,7 @@ interface SettingsState {
   followPlayhead: boolean;
   timelineSnap: boolean;
   timelineSnapThreshold: number;
+  vocalOnsetSnap: boolean;
 
   nudgeAmount: number;
   defaultWordDuration: number;
@@ -85,6 +86,7 @@ const DEFAULTS: SettingsState = {
   followPlayhead: true,
   timelineSnap: true,
   timelineSnapThreshold: 12,
+  vocalOnsetSnap: true,
 
   nudgeAmount: 0.05,
   defaultWordDuration: 0.3,
