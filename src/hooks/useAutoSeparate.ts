@@ -13,14 +13,16 @@ function useAutoSeparate(): void {
       if (key === prevKey) return;
       prevKey = key;
 
+
       const sep = useSeparationStore.getState();
-      sep.refreshForCurrentSource();
+      await sep.refreshForCurrentSource();
 
       if (!key) return;
       if (!useSettingsStore.getState().autoSeparateOnImport) return;
       if (!sep.hostingConfigured) return;
       if (sep.status === "downloading" || sep.status === "processing") return;
       sep.separate();
+
     });
     return () => unsub();
   }, []);
